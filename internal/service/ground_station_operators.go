@@ -22,7 +22,7 @@ func (s *Service) RegisterGroundStationOperator(ctx context.Context, meta Reques
 			return fmt.Errorf("ground_station_operator repository unavailable")
 		}
 		if err := repo.CreateGroundStationOperator(ctx, ground_station_operator); err != nil {
-			return registrationFailure(err)
+			return fmt.Errorf("register ground_station_operator: %w", err)
 		}
 		return tx.WriteAudit(ctx, audit(meta, "ground_station_operator", ground_station_operator.ID, "create", "success", nil))
 	})
